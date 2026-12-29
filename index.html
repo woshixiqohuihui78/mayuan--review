@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马原复习背诵卡</title>
+<meta name="description" content="马克思主义基本原理复习背诵卡：63 题按知识框架分章分板块，提示、答案、薄弱卡与进度标记。">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#faf3f4; --surface:#ffffff; --surface-alt:#f7e9ec; --text:#33262a; --dim:#8a6f76;
+    --border:#ecd9dc; --accent:#7c2438; --accent-soft:#f3dde2; --on-accent:#ffffff;
+    --cream:#f6e8c8; --cream-text:#7a5a12; --weak:#b3261e; --weak-soft:#fbe9e7;
+    --good:#1e7a4f; --good-soft:#e3f2e9; --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1216; --surface:#2a1a20; --surface-alt:#38222b; --text:#f3e6e9; --dim:#b99aa2;
+      --border:#4a2f39; --accent:#c85a74; --accent-soft:#472631; --on-accent:#ffffff;
+      --cream:#4a3a16; --cream-text:#ecd28f; --weak:#f28b82; --weak-soft:#4a2320;
+      --good:#7fd6a8; --good-soft:#1e3a2b;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  button,select,input{font:inherit;color:inherit;min-height:2.25rem}
+  button{cursor:pointer;background:none;border:none}
+  .serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+  main{max-width:72rem;margin:0 auto;padding:.75rem .75rem 2.5rem}
+  @media (min-width:640px){main{padding:.75rem 1rem 2.5rem}}
+  .tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.5rem 1rem;font-size:.875rem}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .pill.chip{padding:.375rem .75rem}
+  .pill.soft{background:var(--surface-alt);border-color:transparent}
+  .layout{display:grid;gap:.75rem;margin-top:.75rem}
+  @media (min-width:768px){.layout{grid-template-columns:300px 1fr;align-items:start}}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+  #directory-wrap{display:none}
+  #directory-wrap.open{display:block}
+  @media (min-width:768px){
+    #directory-wrap{display:block;position:sticky;top:.75rem}
+    #dir-toggle{display:none}
+  }
+  #directory{max-height:75vh;overflow-y:auto;padding:.75rem}
+  @media (min-width:768px){#directory{max-height:calc(100vh - 2rem)}}
+  .dir-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 .25rem .5rem}
+  .dir-head b{font-size:.875rem}.dir-head span{font-size:.75rem;color:var(--dim)}
+  .dir-row{display:flex;align-items:stretch;border-radius:.5rem;margin-top:.25rem}
+  .dir-row.active{background:var(--accent-soft)}
+  .dir-main{flex:1;min-width:0;display:flex;justify-content:space-between;gap:.5rem;align-items:center;
+    text-align:left;padding:.5rem .75rem;font-size:.875rem;font-weight:500;border-radius:.5rem}
+  .dir-main.active{color:var(--accent);font-weight:600}
+  .dir-main:disabled{opacity:.45;cursor:default}
+  .dir-main .name{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+  .dir-main .count{flex-shrink:0;font-size:.75rem;color:var(--dim)}
+  .dir-toggle{width:2.25rem;flex-shrink:0;color:var(--dim);border-radius:.5rem}
+  .dir-sections{margin-left:.75rem;border-left:1px solid var(--border);padding-left:.5rem}
+  .dir-sec{width:100%;display:flex;justify-content:space-between;gap:.5rem;align-items:center;text-align:left;
+    padding:.375rem .625rem;font-size:.875rem;color:var(--dim);border-radius:.5rem}
+  .dir-sec.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .dir-sec:disabled{opacity:.45;cursor:default}
+  .dir-sec .name{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+  .dir-sec .count{flex-shrink:0;font-size:.75rem}
+  .dir-foot{margin-top:.75rem;border-top:1px solid var(--border);padding:.75rem .25rem 0;font-size:.875rem}
+  .link{color:var(--dim);text-decoration:underline;text-underline-offset:2px;padding:0;min-height:0}
+  .btn-danger{background:var(--weak);color:#fff;border-radius:.5rem;padding:.25rem .75rem}
+  .btn-outline{border:1px solid var(--border);border-radius:.5rem;padding:.25rem .75rem;background:var(--surface)}
+  .progress-panel{padding:.75rem 1rem}
+  .progress-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.5rem}
+  .scope-title{font-size:1.125rem;font-weight:700;margin:0}
+  .scope-path,.scope-meta{font-size:.75rem;color:var(--dim);margin:.125rem 0 0}
+  .stats{display:flex;gap:1.25rem;text-align:center}
+  .stats .num{font-size:1.25rem;font-weight:700;margin:0}
+  .stats .lab{font-size:.75rem;color:var(--dim);margin:0}
+  .num.accent{color:var(--accent)}.num.weak{color:var(--weak)}
+  .bar{margin-top:.5rem;height:.5rem;border-radius:999px;background:var(--surface-alt);overflow:hidden}
+  .bar>div{height:100%;border-radius:999px;background:var(--accent);transition:width .3s}
+  .filters{margin-top:.75rem;padding:.75rem}
+  .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+  .row+.row{margin-top:.5rem}
+  select,input[type="search"],input[type="text"]{border:1px solid var(--border);background:var(--surface);
+    border-radius:.5rem;padding:.5rem .75rem;font-size:.875rem}
+  #search{flex:1;min-width:10rem}
+  .quick-label{font-size:.875rem;color:var(--dim)}
+  #notice{margin:.5rem .25rem 0;font-size:.875rem;color:var(--accent);display:none}
+  #card{margin-top:.75rem;padding:1rem}
+  @media (min-width:640px){#card{padding:1rem 1.25rem}}
+  .badges{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.75rem}
+  .badge{border-radius:999px;padding:.25rem .625rem;background:var(--surface-alt)}
+  .badge.type{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .badge.stars{color:var(--accent)}
+  .badge.good{background:var(--good-soft);color:var(--good);font-weight:600}
+  .badge.weakb{background:var(--weak-soft);color:var(--weak);font-weight:600}
+  .badge.situ{background:var(--cream);color:var(--cream-text);font-weight:600}
+  .badges .pos{margin-left:auto;color:var(--dim)}
+  .card-path{font-size:.75rem;color:var(--dim);margin:.75rem 0 0}
+  .card-title{font-size:1.5rem;font-weight:700;line-height:1.35;margin:.25rem 0 0}
+  .stem{line-height:1.7;margin:.75rem 0 0}
+  .options{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.5rem}
+  .options li{border:1px solid var(--border);border-radius:.5rem;padding:.5rem .75rem;line-height:1.7}
+  .options li.correct{border-color:var(--good);background:var(--good-soft);font-weight:500}
+  .options .letter{font-weight:600;color:var(--accent);margin-right:.5rem}
+  .options .tick{color:var(--good);margin-left:.5rem;font-size:.875rem}
+  .think{font-size:.875rem;color:var(--dim);margin:.75rem 0 0}
+  .hint{margin-top:.75rem;background:var(--surface-alt);border-radius:.5rem;padding:.625rem .75rem;line-height:1.7}
+  .hint b{color:var(--accent);font-size:.875rem;margin-right:.5rem}
+  .answer{margin-top:.75rem;border:1px solid var(--accent);border-radius:.5rem;background:var(--bg);padding:.75rem}
+  .answer .lab{font-size:.875rem;font-weight:600;color:var(--accent);margin:0}
+  .answer .big{font-size:1.125rem;font-weight:700}
+  .answer ol{margin:.5rem 0 0;padding-left:1.25rem;line-height:1.7;display:grid;gap:.5rem}
+  .answer .explain{color:var(--dim);line-height:1.7;margin:.375rem 0 0}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+  .card-actions button{border-radius:.75rem;padding:.75rem;font-weight:500}
+  .act-hint{border:1px solid var(--border)}
+  .act-answer{background:var(--accent);color:var(--on-accent);font-weight:600}
+  .act-weak{background:var(--cream);color:var(--cream-text)}
+  .act-mastered{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tags{margin-top:1rem;border-top:1px solid var(--border);padding-top:.75rem}
+  .tag{display:inline-flex;align-items:center;gap:.25rem;background:var(--surface-alt);border-radius:999px;
+    padding:.25rem .375rem .25rem .75rem;font-size:.875rem}
+  .tag button{min-height:0;padding:0}
+  .tag .del{width:1.5rem;height:1.5rem;color:var(--dim);border-radius:999px}
+  #tag-input{width:8rem;padding:.375rem .625rem}
+  .pager{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
+  .pager .btn{border:1px solid var(--border);background:var(--surface);border-radius:.75rem;padding:.625rem 1rem}
+  .pager .next{margin-left:auto;background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  #jump-input{width:5rem;text-align:center;border-radius:.75rem;padding:.625rem .75rem}
+  #list-panel{margin-top:.75rem}
+  #list-toggle{width:100%;display:flex;justify-content:space-between;padding:.75rem 1rem;font-weight:500;text-align:left}
+  #list-items{max-height:24rem;overflow-y:auto;border-top:1px solid var(--border);display:none}
+  #list-items.open{display:block}
+  .list-item{width:100%;display:flex;align-items:center;gap:.625rem;padding:.625rem 1rem;text-align:left;
+    font-size:.875rem;border-bottom:1px solid var(--border)}
+  .list-item:last-child{border-bottom:none}
+  .list-item.active{background:var(--accent-soft);font-weight:600}
+  .dot{width:.625rem;height:.625rem;border-radius:999px;background:var(--border);flex-shrink:0}
+  .dot.good{background:var(--good)}.dot.weak{background:var(--weak)}
+  .list-item .no{color:var(--dim);flex-shrink:0}
+  .list-item .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .list-item .meta{font-size:.75rem;color:var(--dim);flex-shrink:0}
+  .empty{margin-top:.75rem;padding:2.5rem 1rem;text-align:center}
+  .empty .t{font-size:1.125rem;font-weight:700;margin:0}
+  .empty .s{font-size:.875rem;color:var(--dim);margin:.25rem 0 0}
+  .empty button{margin-top:1rem;background:var(--accent);color:var(--on-accent);font-weight:600;
+    border-radius:.75rem;padding:.625rem 1.25rem}
+  footer{margin-top:1rem;padding:0 .25rem;font-size:.75rem;line-height:1.7;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tabs" role="tablist" aria-label="题库切换" id="deck-tabs"></div>
+
+  <div class="layout">
+    <div id="directory-wrap">
+      <nav id="directory" class="panel" aria-label="框架目录"></nav>
+    </div>
+
+    <div style="min-width:0">
+      <section class="panel progress-panel" aria-label="总进度" id="progress-panel"></section>
+
+      <section class="panel filters" aria-label="筛选">
+        <div class="row" id="status-chips"></div>
+        <div class="row">
+          <select id="type-filter" aria-label="题型">
+            <option value="all">全部题型</option>
+            <option value="单选">单选</option>
+            <option value="多选">多选</option>
+            <option value="大题">大题</option>
+          </select>
+          <select id="star-filter" aria-label="星级重要程度">
+            <option value="0">全部星级</option>
+            <option value="5">★★★★★ 五星</option>
+            <option value="4">★★★★ 四星</option>
+            <option value="3">★★★ 三星</option>
+          </select>
+          <input id="search" type="search" aria-label="搜索考点、关键词或题号" placeholder="搜考点、关键词或题号">
+          <button type="button" class="btn-outline" id="clear-filters" style="padding:.5rem .75rem">清除筛选</button>
+        </div>
+        <div class="row" style="font-size:.875rem">
+          <span class="quick-label">快速进入</span>
+          <button type="button" class="pill chip soft" id="quick-random">随机抽题</button>
+          <button type="button" class="pill chip soft" id="quick-star">重点题</button>
+          <button type="button" class="pill chip soft" id="quick-weak">专项背诵</button>
+          <button type="button" class="pill chip soft" id="quick-list">本组题目</button>
+        </div>
+      </section>
+
+      <p id="notice" role="status"></p>
+      <div id="card-wrap"></div>
+      <div id="pager-wrap"></div>
+
+      <div class="panel" id="list-panel">
+        <button type="button" id="list-toggle" aria-expanded="false"></button>
+        <div id="list-items"></div>
+      </div>
+
+      <footer>
+        题库来自《马原选择题》《马原大题》两份文档，共 63 题，已按知识框架思维导图分为导论与七章、章下分板块。选择题答案以原文中字体标粗的选项为准，解析是简短说明；大题按原文论述整理为分点答案。已掌握、薄弱卡和标签保存在这台设备的浏览器里，换设备或清浏览器数据后不会同步。
+      </footer>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const DATA = {"cards": [{"id": "c01", "no": "选择题 1", "type": "单选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "基本特征", "stars": 4, "title": "理论的实现程度取决于满足需要的程度", "stem": "马克思在《黑格尔法哲学批判导言》中指出“理论在一个国家的实现程度，总是取决于理论满足这个国家的程度”，对于这句话的理解，错误的是：", "options": ["理论的生命力在于回应实践提出的问题。", "理论的真理性可以由其自身的逻辑完备性来担保。", "理论实现的过程，同时也是理论接受实践检验的过程。", "理论需求的强度影响着理论传播和深化的速度。"], "hint": "理论—需要—实践检验；真理性不靠逻辑自证", "answer": "B", "explain": "理论的真理性只能由实践检验，逻辑完备不能担保真理，故 B 错误，其余三项均符合原意。"}, {"id": "c02", "no": "选择题 2", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会存在与社会意识", "stars": 4, "title": "空想社会主义不成熟与社会存在", "stem": "恩格斯在评论空想社会主义时写道：不成熟的理论，是同不成熟的资本主义生产状况、不成熟的阶级状况相适应的。这一判断在历史观上的方法论意义在于：", "options": ["思想家的主观意图决定其理论的历史价值。", "社会意识的性质，归根到底要从社会存在的发展程度中去理解。", "空想社会主义因为不成熟，因而没有任何历史进步性。", "理论成熟与否完全取决于表述体系的严密程度。"], "hint": "社会存在决定社会意识", "answer": "B", "explain": "理论成熟程度根源于生产状况与阶级状况，体现社会存在决定社会意识。"}, {"id": "c03", "no": "选择题 3", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会基本矛盾运动规律", "stars": 4, "title": "大工业开创世界历史", "stem": "马克思关于世界历史的思想指出，大工业首次开创了世界历史，使每个文明国家以及这些国家中的每一个人的需要的满足都依赖于整个世界。这一思想的方法论意义是：", "options": ["以生产力发展和普遍交往的扩展来解释民族历史的封闭性被打破。", "以文化传播的单向扩散来解释全球化进程。", "以国际贸易政策的调整来解释世界市场的形成。", "以地理大发现的时间节点来解释历史向世界历史的转变。"], "hint": "生产力 + 普遍交往", "answer": "A", "explain": "世界历史的形成根源于大工业生产力发展与普遍交往的扩展，而非文化扩散、政策或地理发现。"}, {"id": "c04", "no": "选择题 4", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "物质及其存在方式", "stars": 3, "title": "运动形式的相互转化", "stem": "恩格斯说，自然界中的一切运动都可以归结为一种形式向另一种形式转化的过程。下面现象最能体现这一命题的辩证法精神的是：", "options": ["某物体在恒力作用下保持匀速直线运动。", "某种社会制度在较长时期内保持基本稳定。", "机械能通过摩擦转化为热能，热能又通过热机转化为机械能。", "某一概念的内涵在学术争论中逐渐取得共识。"], "hint": "形式转化、相互过渡", "answer": "C", "explain": "机械能与热能的相互转化直接体现运动形式之间的转化。"}, {"id": "c05", "no": "选择题 5", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法基本规律", "stars": 4, "title": "唯物主义改造辩证法内核", "stem": "黑格尔说：凡有限之物都是自相矛盾的，并且由于自相矛盾而自己扬弃自己。马克思在唯物主义基础上改造并肯定了辩证法的这个内核，这个改造的实质是：", "options": ["把矛盾的自我运动理解为客观事物自身的发展过程，而非概念的自我发展。", "用矛盾的普遍性取代矛盾的特殊性。", "用对立面的斗争性排斥对立面的统一性。", "把否定之否定规律简化为循环论。"], "hint": "概念运动 → 客观事物自身运动", "answer": "A", "explain": "改造的实质是把矛盾自我运动从概念领域移到客观事物本身。"}, {"id": "c06", "no": "选择题 6", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "真理与价值", "stars": 4, "title": "认识受时代条件制约", "stem": "“我们只能在我们时代的条件下进行认识，这些条件达到什么程度，我们才能认识到什么程度。”恩格斯的这一论断，在认识论上强调的是：", "options": ["认识的主体条件构成真理的界限，因而客观真理不可能存在。", "每个时代所达到的认识都是绝对真理的最终完成形态。", "认识受实践水平的制约，真理是一个不断深化的历史过程。", "认识的真理性取决于它是否符合时代的普遍意境。"], "hint": "实践水平制约认识；真理是过程", "answer": "C", "explain": "认识的深度受时代实践条件制约，真理由相对走向绝对，是不断深化的过程。"}, {"id": "c07", "no": "选择题 7", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "认识的本质与过程", "stars": 4, "title": "逻辑的格来源于实践", "stem": "列宁说：人的实践经过亿万次的重复，在人的意识中以逻辑的格固定下来。这些论式由于亿万次的重复才有先入之见的巩固性和公理的性质。这一论断对逻辑公理先验论的批判在于：", "options": ["逻辑形式来源于实践格局的内化，而非意识的先天构造。", "逻辑公理的真理性可以由人的主观效用效果来判定。", "逻辑形式一旦形成便不再随实践变化。", "先验逻辑与辩证逻辑在本质上是统一的。"], "hint": "实践内化，非先天", "answer": "A", "explain": "逻辑的格是实践亿万次重复内化的结果，否定了先验论。"}, {"id": "c08", "no": "选择题 8", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "物质与意识的辩证关系", "stars": 4, "title": "意识是被意识到了的存在", "stem": "“意识在任何时候都只能是被意识到了的存在，而人们的存在就是他们的现实生活过程。”马克思这一论断与旧唯物主义“意识是物质的反映”原则相比，其推进之处在于：", "options": ["用直观的反映论取代了能动的反映论。", "把存在理解为社会实践过程，从而揭示了意识的社会历史性。", "否认了意识对物质的依赖性。", "把意识归结为个体心理活动的生理机制。"], "hint": "存在 = 现实生活过程；意识的社会历史性", "answer": "B", "explain": "推进在于把“存在”理解为现实生活即社会实践过程，揭示意识的社会历史性。"}, {"id": "c09", "no": "选择题 9", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 5, "title": "生成式 AI 与剩余价值机制", "stem": "某资本主义企业通过引入生成式人工智能，将部分需要雇用劳动者完成的文案、代码编辑交给 AI 来完成，大幅减少了雇佣劳动数量。马克思在分析机器大工业时指出，机器的资本主义应用使劳动资料转变为资本的物质存在形式，而与工人相对立。依据这些思想，该现象中资本获取更多剩余价值的主要机制是：", "options": ["人工智能作为不变资本直接创造新价值。", "人工智能通过提高资本有机构成，在既定剩余价值率下，增加剩余价值量。", "人工智能的使用消除了雇佣劳动，因而剩余价值不再来源于劳动。", "人工智能作为固定资本，其价值转移构成了剩余价值的唯一源泉。"], "hint": "不变资本不创造价值；相对剩余价值", "answer": "B", "explain": "原文标粗答案为 B：引入 AI 替代部分雇佣劳动，提高了资本有机构成，资本借此在既定剩余价值率下获取更多剩余价值。A、C、D 错在把 AI 说成直接创造价值或剩余价值的源泉——AI 作为不变资本只转移价值，剩余价值仍来源于活劳动。"}, {"id": "c10", "no": "选择题 10", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 4, "title": "资本如狼一般追逐剩余劳动", "stem": "“资本由于无限度地盲目追求剩余价值，追逐剩余劳动，像狼一样贪婪，剩余劳动不仅突破了工作日的道德极限，而且突破了工作日的纯粹身体极限。”这一论述说明：", "options": ["资本积累必然导致平均利润率趋于零。", "资本对剩余价值的无限追求，倾向于突破劳动再生产的社会正常条件。", "资本积累使工人的消费能力随生产扩大而同比提高。", "随资本有机构成的提高，会自动消除相对过剩人口。"], "hint": "突破工作日极限；劳动再生产条件", "answer": "B", "explain": "资本贪欲倾向于突破劳动力再生产的正常社会条件。"}, {"id": "c11", "no": "选择题 11", "type": "单选", "chapter": "第五章 资本主义发展的历史进程", "section": "垄断资本主义的形成与发展", "stars": 4, "title": "垄断没有消除竞争", "stem": "列宁在分析帝国主义时指出，垄断是从资本主义生长起来的，是资本主义一般特征的直接继续。但垄断没有消除竞争，而是使竞争更加激烈。下面理解正确的是：（原文仅三个选项）", "options": ["垄断阶段竞争的主体和形式发生了变化，但竞争作为资本运动的内在机制没有消除，垄断组织之间的竞争取代了自由竞争。", "垄断价格的形成，使价值规律退出了资源配置。", "垄断资本主义阶段的竞争，已经不再受资本积累规律的制约。"], "hint": "竞争形式变，机制不消；价值规律仍起作用", "answer": "A", "explain": "垄断改变竞争主体与形式，但竞争未被消除；价值规律仍通过垄断价格起作用。"}, {"id": "c12", "no": "选择题 12", "type": "单选", "chapter": "第七章 共产主义崇高理想及其最终实现", "section": "共产主义社会的基本特征", "stars": 4, "title": "分配由生产条件分配决定", "stem": "马克思在《哥达纲领批判》中指出，在共产主义第一阶段，消费资料的任何一种分配都不过是生产条件本身分配的结果。这一论断在方法论上强调的是：", "options": ["分配关系由生产关系决定，不能脱离生产资料所有制来讨论分配正义。", "只要实现分配公正，生产条件的占有状况可以不做改变。", "共产主义第一阶段的分配原则应当被理解为永恒的正义原则。", "消费资料的分配方式与生产方式之间没有对应关系。"], "hint": "生产决定分配；所有制是前提", "answer": "A", "explain": "分配关系是生产关系的表现，不能脱离生产资料所有制谈分配。"}, {"id": "c13", "no": "选择题 13", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 4, "title": "异化劳动：物增值与人贬值", "stem": "马克思在分析异化劳动时指出，工人生产的财富越多，他的产品的力量和数量越大，他就越穷。物世界的增值同人世界的贬值成正比。这一分析在历史观上的指向是：", "options": ["生产力的发展在任何条件下都自动带来人的解放。", "财富的增长与人的发展在特定的社会关系下可能背反，因此需要从生产关系性质来评判社会进步。", "贫穷是道德问题，与所有制无关。", "异化是永恒的范畴，不可能被历史克服。"], "hint": "从生产关系性质评判进步", "answer": "B", "explain": "财富增长与人的发展是否一致取决于生产关系性质。"}, {"id": "c14", "no": "选择题 14", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "实践的本质与结构", "stars": 4, "title": "种的尺度与内在尺度", "stem": "“动物只是按照它所属的种的尺度和需要来构造，而人却懂得按照任何一个种的尺度来进行生产，并且懂得处处都把内在的尺度运用于对象。”马克思这句话说明：", "options": ["实践是合规律性与合目的性的统一。", "人的生产不受任何客观尺度的制约。", "动物的活动也具有自觉的目的性。", "内在尺度与外在尺度在实践中的统一，意味着人可以任意立法。"], "hint": "合规律性 + 合目的性", "answer": "A", "explain": "人的生产既遵循对象的尺度（规律），又运用内在尺度（目的）。"}, {"id": "c15", "no": "选择题 15", "type": "单选", "chapter": "第六章 社会主义的发展及其规律", "section": "马克思主义政党的地位作用", "stars": 3, "title": "党的先进性的评判标准", "stem": "马克思主义政党学说强调，党的先进性归根到底要看党在推动历史前进中的作用。这一判断与“党的先进性取决于党员出身成分”这一观点之间的分歧，在唯物史观上表现为：", "options": ["是以上层建筑领域的自我标榜来评判先进性，还是以生产力标准和人民利益标准来评判先进性。", "是以阶级斗争还是以阶级调和来解释历史发展。", "是以领袖意志还是以群众意见来判断党的性质。", "是以组织形式还是以意识形态来界定党的本质。"], "hint": "生产力标准 + 人民利益标准", "answer": "A", "explain": "先进性以推动历史前进的作用即生产力与人民利益标准评判，而非出身成分。"}, {"id": "c16", "no": "选择题 16", "type": "单选", "chapter": "第七章 共产主义崇高理想及其最终实现", "section": "共产主义理想的实现", "stars": 5, "title": "共产主义是现实的运动", "stem": "“共产主义对我们来说不是应当确立的状况，不是现实应当与之相适应的理想。我们所称为共产主义的是那种消灭现存状况的现实的运动。”这一论断所要纠正的倾向是：", "options": ["把共产主义理解为需要经过长期实践才能实现的历史过程。", "把共产主义降低为一种脱离现实运动的主观价值悬设。", "把共产主义运动与无产阶级的现实斗争联系起来。", "把共产主义看作生产力高度发展后的必然结果。"], "hint": "纠正：脱离现实运动的价值悬设", "answer": "B", "explain": "纠正的是把共产主义当作脱离现实运动的主观理想。"}, {"id": "c17", "no": "选择题 17", "type": "单选", "chapter": "第七章 共产主义崇高理想及其最终实现", "section": "共产主义社会的基本特征", "stars": 4, "title": "旧式分工的消失", "stem": "在共产主义社会，“迫使个人奴隶般地服从分工的情形已经消失”。这一特征在历史观上的前提是：", "options": ["社会分工在共产主义社会中被完全取消。", "生产力的高度发展，使旧式分工赖以存在的物质条件被克服，人不再被固定在特定的活动范围内。", "共产主义社会依靠行政手段强制轮换个人职业。", "人的全面发展可以在资本主义制度框架内实现。"], "hint": "生产力高度发展克服旧式分工条件", "answer": "B", "explain": "消失的是奴隶般服从的旧式分工，前提是生产力高度发展；分工本身不取消。"}, {"id": "c18", "no": "选择题 18", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会存在与社会意识", "stars": 3, "title": "非遗＋旅游的唯物史观实质", "stem": "某地推动“非遗＋旅游”融合发展，将传统手工艺嵌入现代消费环节，使非遗传承人从被保护的对象转变为主动的经营者。从唯物史观看，这一转变的实质是：", "options": ["上层建筑的调整直接决定了生产力的性质。", "生产方式中人与劳动资料结合方式的变化，使传统文化实践获得了新的社会组织基础。", "文化传统的延续可以完全脱离经济条件的制约。", "社会意识的相对独立性意味着传统技艺不需要适应现代生产条件。"], "hint": "人与劳动资料结合方式变化", "answer": "B", "explain": "实质是生产方式中劳动者与劳动资料结合方式改变，为传统文化实践提供新组织基础。"}, {"id": "c19", "no": "选择题 19", "type": "单选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "基本特征", "stars": 4, "title": "哲学是时代精神的精华", "stem": "“任何真正的哲学都是自己时代的精神上的精华。”这一论断的辩证法依据在于：", "options": ["哲学可以超越自己的时代，而直接把握永恒真理。", "哲学以理论形式把握时代的矛盾和发展趋势，因而具有时代性。", "哲学的时代性意味着不同时代的哲学之间没有延续性。", "精神的精华可以由哲学家的个人天才单独创造。"], "hint": "理论把握时代矛盾", "answer": "B", "explain": "哲学以理论形式把握时代矛盾与趋势，故是时代精神的精华。"}, {"id": "c20", "no": "选择题 20", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "真理与价值", "stars": 4, "title": "在实践中证明思维的真理性", "stem": "马克思指出，人应当在实践中证明自己思维的真理性，即自己思维的现实性和力量、自己思维的此岸性。这一论断与“思维和存在服从同一规律”这一命题之间的根本区别在于：", "options": ["前者把真理的证明置于感性直观之中，后者置于概念运动之中。", "前者以实践作为检验思维现实性的基础，后者以逻辑的一致性为满足。", "前者否认思维与存在的同一性，后者承认同一性。", "前者是可知论，后者是不可知论。"], "hint": "实践检验 vs 逻辑一致", "answer": "B", "explain": "根本区别在于检验标准：实践还是逻辑自洽。"}, {"id": "c21", "no": "选择题 21", "type": "多选", "chapter": "第一章 世界的物质性及发展规律", "section": "物质与意识的辩证关系", "stars": 5, "title": "观念的东西是改造过的物质的东西", "stem": "（多选）马克思在《资本论》中指出：“观念的东西不外是移入人的头脑并在人的头脑中改造过的物质的东西而已。”这一论断包含的哲学原则有：", "options": ["意识的内容来源于客观物质世界。", "意识是对物质的能动反映，而不是机械的照镜子。", "意识具有相对独立性，因而可以脱离物质而存在。", "观念形式的形成包含主体的加工改造，但不改变其物质根源。"], "hint": "来源物质、能动反映、加工改造", "answer": "A、B、D", "explain": "C 错：相对独立性不等于脱离物质而存在。"}, {"id": "c22", "no": "选择题 22", "type": "多选", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法范畴与方法", "stars": 4, "title": "辩证法是普遍规律的科学", "stem": "（多选）恩格斯在《反杜林论》中把辩证法规定为“关于自然、人类社会和思维的运动和发展的普遍规律的科学”。下列理解符合这一含义的是：", "options": ["辩证法的规律在自然界、社会和思维中表现形式各有特殊，但本质上是统一的。", "辩证法的普遍性以各领域特殊规律的差异性为前提。", "辩证法的规律是从外部强加给各门具体科学的。", "辩证法作为世界观和方法论，不能代替具体科学对特殊规律的研究。"], "hint": "普遍寓于特殊；不代替具体科学", "answer": "A、B、D", "explain": "C 错：辩证法规律是从各领域运动中概括出来的，不是从外部强加的。"}, {"id": "c23", "no": "选择题 23", "type": "多选", "chapter": "第二章 实践与认识及其发展规律", "section": "真理与价值", "stars": 5, "title": "实践标准的确定性与不确定性", "stem": "（多选）实践是检验真理的唯一标准，但实践标准本身又是确定性与不确定性的统一。下列理解正确的是：", "options": ["一定历史阶段的实践不可能无条件地证实或驳倒一切认识，因而具有不确定性。", "实践标准的确定性意味着某一具体实践可以一劳永逸地裁决一切认识。", "实践标准的不确定性不否定实践作为最终检验标准的唯一性。", "对已被实践证实的真理，仍然要接受新的实践的检验。"], "hint": "唯一性确定，具体实践不确定", "answer": "A、C、D", "explain": "B 错：确定性指实践是唯一最终标准，不指某次实践一劳永逸。"}, {"id": "c24", "no": "选择题 24", "type": "多选", "chapter": "第三章 人类社会及其发展规律", "section": "社会基本矛盾运动规律", "stars": 5, "title": "历史决定性与主体选择性", "stem": "（多选）社会形态更替是历史决定性与主体选择性的统一。下列理解正确的是：", "options": ["历史决定性为可能性空间划定边界，主体选择只能在一定可能性空间内进行。", "主体选择可以改变社会形态更替的基本趋势。", "主体选择的能动性恰恰以承认客观规律为前提，而不是对规律的取消。", "某民族跨越特定社会形态的可能性，取决于该民族所处的历史条件和国际环境。"], "hint": "选择在可能性空间内；不改变基本趋势", "answer": "A、C、D", "explain": "B 错：主体选择不能改变社会形态更替的基本趋势。"}, {"id": "c25", "no": "选择题 25", "type": "多选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 5, "title": "自动化条件下的剩余价值来源", "stem": "（多选）在资本主义生产自动化程度不断提高的条件下，关于剩余价值来源的正确判断是：", "options": ["自动化机器体系作为不变资本，不创造价值，只发生价值转移。", "“无人化”生产环节的剩余价值仍然来源于生产体系中活劳动的耗费，包括总体工人中的脑力劳动。", "自动化程度的提高改变了价值创造的主体，因而马克思劳动价值论需要被修正。", "个别企业率先使用自动化设备可以获得超额剩余价值，但以社会范围内活劳动仍然形成价值为前提。"], "hint": "机器转移价值；活劳动创造价值；总体工人", "answer": "A、B、D", "explain": "C 错：自动化不改变价值创造主体，劳动价值论依然成立。"}, {"id": "c26", "no": "选择题 26", "type": "单选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "基本特征", "stars": 5, "title": "问题在于改变世界", "stem": "马克思在《关于费尔巴哈的提纲》中说：“哲学家们只是用不同的方式解释世界，而问题在于改变世界。”这一命题在马克思主义理论性质上的变革意义在于：", "options": ["把哲学从封闭的解释体系转变为面向实践、指导改造世界的方法论。", "否认了哲学解释世界的功能，主张取消理论思维。", "把改变世界仅仅理解为阶级斗争，排斥科学技术的作用。", "用实践标准取代了真理标准，因而不再需要理论论证。"], "hint": "解释世界 → 改变世界；面向实践", "answer": "A", "explain": "变革在于哲学成为面向实践、指导改造世界的方法论，不是否认解释功能。"}, {"id": "c27", "no": "选择题 27", "type": "单选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "当代价值", "stars": 4, "title": "真理和道义的制高点", "stem": "习近平总书记指出，马克思主义依然占据着真理和道义的制高点。这里的“道义制高点”主要指的是马克思主义：", "options": ["提供了关于自然、社会和思维发展的一般规律。", "始终站在人民群众立场上，以实现人的自由全面发展为价值指向。", "建立了严密的逻辑体系，能够回答一切具体问题。", "在历史上最早提出了社会公平的设想。"], "hint": "道义 = 人民立场、人的自由全面发展", "answer": "B", "explain": "A 是真理制高点；道义制高点指人民立场与人的自由全面发展的价值指向。"}, {"id": "c28", "no": "选择题 28", "type": "单选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "学习方法", "stars": 3, "title": "不是书斋里的学问", "stem": "“马克思主义不是书斋里的学问，而是为了改变人民历史命运而创立的，是在人民求解放的实践中形成的。”这一判断对学习马克思主义的方法和要求是：", "options": ["把主要精力放在文本考据和概念辨析上。", "以背诵基本原理的结论为学习目的。", "坚持理论联系实际，在分析和解决现实问题中把握理论。", "用马克思主义经典作家的个别论断直接裁定当代问题。"], "hint": "理论联系实际", "answer": "C", "explain": "学习要求是理论联系实际，在解决现实问题中把握理论。"}, {"id": "c29", "no": "选择题 29", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法基本规律", "stars": 4, "title": "过犹不及与度", "stem": "《礼记·中庸》说“过犹不及”，民间也说“注意分寸”“适可而止”。这些说法在唯物辩证法中共同体现了：", "options": ["矛盾双方在一定条件下相互转化。", "事物发展是前进性与曲折性的统一。", "主要矛盾决定事物发展的方向。", "度是保持事物质的稳定性的数量界限，要求掌握适度原则。"], "hint": "分寸 = 度；适度原则", "answer": "D", "explain": "“过犹不及”强调质变的数量界限即度，要求适度。"}, {"id": "c30", "no": "选择题 30", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法范畴与方法", "stars": 4, "title": "一切以条件、地点和时间为转移", "stem": "“一切以条件、地点和时间为转移。”这一论断在唯物辩证法上要求我们：", "options": ["把握事物存在和发展的条件，坚持具体问题具体分析。", "否认事物之间联系的客观性，视联系为主观认识。", "只承认因果联系，排斥偶然联系。", "用静止观点看待条件变化。"], "hint": "具体问题具体分析", "answer": "A", "explain": "联系与发展以条件为转移，要求具体问题具体分析。"}, {"id": "c31", "no": "选择题 31", "type": "单选", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法基本规律", "stars": 4, "title": "抓住主要矛盾", "stem": "毛泽东说：“任何过程如果有多数矛盾存在的话，其中必定有一种是主要的，起着领导的、决定的作用。”这一论断的方法和要求是：", "options": ["平均看待一切矛盾，逐一同等解决。", "善于抓住主要矛盾，同时注意次要矛盾的解决。", "只抓住主要矛盾，可以忽略次要矛盾。", "用矛盾的特殊性取代矛盾的普遍性。"], "hint": "抓主要矛盾，不忽略次要矛盾", "answer": "B", "explain": "既要抓主要矛盾，也要兼顾次要矛盾，两点论与重点论统一。"}, {"id": "c32", "no": "选择题 32", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "认识的本质与过程", "stars": 3, "title": "纸上得来终觉浅", "stem": "“纸上得来终觉浅，绝知此事要躬行。”（陆游《冬夜读书示子聿》）从认识论上看，这句诗强调的是：", "options": ["间接经验比直接经验更重要。", "理性认识比感性认识更可靠。", "实践是认识的来源，间接经验归根到底来源于实践。", "认识可以脱离实践。"], "hint": "躬行 = 实践是认识来源", "answer": "C", "explain": "强调实践是认识的来源，书本知识（间接经验）归根到底来自实践。"}, {"id": "c33", "no": "选择题 33", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "真理与价值", "stars": 3, "title": "一千个哈姆雷特与价值评价", "stem": "“一千个读者就有一千个哈姆雷特”这一现象，在价值评价上说明：", "options": ["价值评价没有任何客观标准。", "价值评价的结果完全取决于评价对象的属性。", "价值评价与评价主体的需要无关。", "评价结果与评价主体直接相关，具有主体差异性。"], "hint": "评价的主体差异性（但有客观标准）", "answer": "D", "explain": "价值评价与主体需要、立场相关而有差异，但并非没有客观标准。"}, {"id": "c34", "no": "选择题 34", "type": "单选", "chapter": "第二章 实践与认识及其发展规律", "section": "认识的本质与过程", "stars": 5, "title": "实践—认识的循环往复", "stem": "“实践、认识、再实践、再认识，这种形式，循环往复以至无穷，而实践和认识之每一循环的内容，都比较地进到了高一级的程度。”这一论断揭示的是：", "options": ["认识运动是反复性与无限性的统一，是螺旋式上升的过程。", "认识运动是一次完成的直线过程。", "认识运动是感性认识与理性认识的简单循环。", "认识活动不受实践水平制约。"], "hint": "反复性 + 无限性；螺旋上升", "answer": "A", "explain": "认识运动是反复性与无限性的统一，螺旋式上升。"}, {"id": "c35", "no": "选择题 35", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会存在与社会意识", "stars": 4, "title": "生活决定意识", "stem": "马克思说：“不是意识决定生活，而是生活决定意识。”这里的“生活”指的是：", "options": ["个人的日常生活习惯和消费方式。", "物质生产实践及其基础上形成的社会关系。", "社会心理和风俗习惯。", "地理环境和人口因素。"], "hint": "生活 = 物质生产实践 + 社会关系", "answer": "B", "explain": "“生活”指物质生产实践及其基础上形成的社会关系，即社会存在。"}, {"id": "c36", "no": "选择题 36", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会基本矛盾运动规律", "stars": 4, "title": "社会形态不会在生产力发挥前灭亡", "stem": "马克思说：“无论哪一个社会形态，在它所能容纳的全部生产力发挥出来以前，是决不会灭亡的。”这句话说明：", "options": ["社会形态的更替可以由人的主观意志任意决定。", "生产关系与生产力之间不存在矛盾。", "生产关系的变革取决于生产力发展的实际程度，不能人为超越历史阶段。", "生产力发展水平越低，社会越先进。"], "hint": "生产力决定；不能超越阶段", "answer": "C", "explain": "生产关系变革取决于生产力实际程度，不能人为超越历史阶段。"}, {"id": "c37", "no": "选择题 37", "type": "单选", "chapter": "第三章 人类社会及其发展规律", "section": "社会基本矛盾运动规律", "stars": 4, "title": "国家权力的反作用", "stem": "恩格斯指出，国家权力对于经济发展的反作用可以沿着同一方向起作用，也可以沿着相反方向起作用。这一论断说明：", "options": ["上层建筑决定经济基础的发展方向。", "经济基础对上层建筑没有任何制约。", "上层建筑的反作用总是积极的。", "上层建筑对经济基础具有能动的反作用，可能促进，也可能阻碍经济发展。"], "hint": "上层建筑反作用：促进或阻碍", "answer": "D", "explain": "上层建筑能动反作用于经济基础，可促进也可阻碍。"}, {"id": "c38", "no": "选择题 38", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "商品经济与价值规律", "stars": 5, "title": "劳动二重性理论的意义", "stem": "马克思指出：“一切劳动，从一方面看，是人类劳动力在生理学意义上的耗费；作为相同的或抽象的人类劳动，它形成商品价值。一切劳动，从另一方面看，是人类劳动力在特殊的有一定目的的形式上的耗费；作为具体的有用劳动，它生产使用价值。”这一理论的意义在于：", "options": ["为劳动价值论奠定科学基础，进而为剩余价值理论提供前提。", "证明商品价值由具体劳动决定。", "说明使用价值是价值的唯一源泉。", "否认抽象劳动在价值形成中的作用。"], "hint": "抽象劳动→价值；具体劳动→使用价值", "answer": "A", "explain": "劳动二重性是理解政治经济学的枢纽，为劳动价值论与剩余价值理论奠基。"}, {"id": "c39", "no": "选择题 39", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 5, "title": "价值增殖过程的关键", "stem": "资本主义生产过程是劳动过程和价值增殖过程的统一。价值增殖过程的关键在于：", "options": ["不变资本的价值转移。", "雇佣工人的剩余劳动创造出超过劳动力价值的价值。", "商品交换中的价格波动。", "资本家对生产资料的占有本身。"], "hint": "剩余劳动创造剩余价值", "answer": "B", "explain": "关键是工人的剩余劳动创造超过劳动力价值的剩余价值。"}, {"id": "c40", "no": "选择题 40", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 4, "title": "可变资本相对减少的后果", "stem": "马克思指出，随着资本主义生产方式的发展，可变资本同不变资本相比，从而同被推动的总资本相比，会相对减少。这一趋势的直接后果是：", "options": ["平均利润率不断提高。", "工人阶级消费水平同比上升。", "相对过剩人口形成。", "资本有机构成不断降低。"], "hint": "有机构成提高 → 相对过剩人口", "answer": "C", "explain": "可变资本相对减少意味着有机构成提高，直接后果是相对过剩人口形成。"}, {"id": "c41", "no": "选择题 41", "type": "单选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 4, "title": "产业资本循环连续进行的条件", "stem": "产业资本循环要连续进行，必须满足的条件是：", "options": ["只需经历购买阶段即可。", "只需经历生产阶段即可。", "三种职能形式在时间上继起，不需要空间上并存。", "三种职能形式在空间上并存，在时间上继起。"], "hint": "空间并存 + 时间继起", "answer": "D", "explain": "货币资本、生产资本、商品资本三种职能形式须空间并存、时间继起。"}, {"id": "c42", "no": "选择题 42", "type": "单选", "chapter": "第五章 资本主义发展的历史进程", "section": "垄断资本主义的形成与发展", "stars": 4, "title": "垄断形成的基础", "stem": "列宁指出，帝国主义是资本主义的垄断阶段。垄断形成的基础是：", "options": ["生产集中和资本集中发展到一定程度。", "国家政权的强制干预。", "商品输出代替资本输出。", "自由竞争完全消失。"], "hint": "生产集中 + 资本集中", "answer": "A", "explain": "生产和资本集中到一定程度必然引起垄断。"}, {"id": "c43", "no": "选择题 43", "type": "单选", "chapter": "第五章 资本主义发展的历史进程", "section": "当代资本主义的新变化", "stars": 4, "title": "当代资本主义新变化的根本原因", "stem": "当代资本主义出现一系列新变化，如国家干预经济、社会福利制度建立、科技革命的推动等。这些新变化的根本原因在于：", "options": ["资本主义基本矛盾已经解决。", "生产力的发展和生产社会化程度提高，迫使资本主义在不改变根本性质的前提下调整生产关系。", "无产阶级已经放弃斗争。", "资产阶级已经放弃了剩余价值的追求。"], "hint": "生产社会化迫使调整，根本性质不变", "answer": "B", "explain": "新变化源于生产力与生产社会化发展迫使的调整，资本主义根本性质未变、基本矛盾未解决。"}, {"id": "c44", "no": "选择题 44", "type": "单选", "chapter": "第六章 社会主义的发展及其规律", "section": "社会主义从空想到科学", "stars": 5, "title": "科学社会主义与空想社会主义的根本区别", "stem": "恩格斯说，社会主义自从成为科学以来，就要求人们把它当做科学来对待。科学社会主义与空想社会主义的根本区别在于：", "options": ["是否对未来社会进行了描绘。", "是否批判资本主义制度。", "是否建立在唯物史观和剩余价值学说基础之上，是否找到了实现社会变革的物质力量和现实道路。", "是否主张消灭私有制。"], "hint": "唯物史观 + 剩余价值学说；物质力量与现实道路", "answer": "C", "explain": "根本区别在于理论基础（两大发现）与是否找到变革的物质力量和现实道路。"}, {"id": "c45", "no": "选择题 45", "type": "单选", "chapter": "第七章 共产主义崇高理想及其最终实现", "section": "共产主义社会的基本特征", "stars": 4, "title": "共产主义是自我异化的积极扬弃", "stem": "马克思指出：“共产主义是私有财产即人的自我异化的积极的扬弃。”这一论断表明，共产主义是：", "options": ["要完全否定私有财产基础上的一切文明成果。", "仅仅是一种道德理想，不涉及现实。", "只消灭私有制，不改变人的存在方式。", "对私有制和异化的积极扬弃，是实现人的本质的真正复归。"], "hint": "积极扬弃；人的本质复归", "answer": "D", "explain": "共产主义是对私有制和异化的积极扬弃，实现人的本质的真正复归。"}, {"id": "c46", "no": "选择题 46", "type": "多选", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "科学内涵", "stars": 4, "title": "马克思主义的三个基本组成部分", "stem": "（多选）马克思主义理论体系的三个基本组成部分是：", "options": ["马克思主义哲学。", "马克思主义政治经济学。", "科学社会主义。", "空想社会主义。"], "hint": "哲学、政治经济学、科学社会主义", "answer": "A、B、C", "explain": "空想社会主义是来源之一，不是组成部分。"}, {"id": "c47", "no": "选择题 47", "type": "多选", "chapter": "第二章 实践与认识及其发展规律", "section": "实践的本质与结构", "stars": 4, "title": "实践的基本形式", "stem": "（多选）下列各项中属于实践基本形式的有：", "options": ["物质生产实践。", "社会政治实践。", "科学文化实践。", "纯粹思想活动。"], "hint": "生产、政治、科学文化；纯思想不是实践", "answer": "A、B、C", "explain": "纯粹思想活动不改造客观世界，不属于实践基本形式。"}, {"id": "c48", "no": "选择题 48", "type": "多选", "chapter": "第三章 人类社会及其发展规律", "section": "社会存在与社会意识", "stars": 5, "title": "社会意识相对独立性的表现", "stem": "（多选）社会意识相对独立性的表现包括：", "options": ["社会意识与社会存在发展的不完全同步性。", "社会意识内部各种形式之间的相互影响。", "社会意识对社会存在具有能动的反作用。", "社会意识具有历史继承性。"], "hint": "不同步、相互影响、反作用、继承性", "answer": "A、B、C、D", "explain": "四项均为社会意识相对独立性的表现。"}, {"id": "c49", "no": "选择题 49", "type": "多选", "chapter": "第四章 资本主义的本质及规律", "section": "资本主义经济制度的本质", "stars": 4, "title": "影响资本周转速度的因素", "stem": "（多选）影响资本周转速度的主要因素有：", "options": ["资本周转时间的长短。", "固定资本与流动资本在生产资本中所占的比例。", "不变资本与可变资本的比例（资本有机构成）。", "资本家个人的消费习惯与生活方式。"], "hint": "周转时间 + 固定/流动比例", "answer": "A、B", "explain": "主要因素是周转时间长短与固定资本、流动资本的比例；有机构成不是周转速度的主要因素。"}, {"id": "e01", "no": "大题 1", "type": "大题", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法范畴与方法", "stars": 4, "title": "唯物主义也要改变自己的形式", "stem": "恩格斯说：随着自然科学领域中每一个划时代的发现，唯物主义也要改变自己的形式。这一论断包含的认识论和方法论原则是什么？它与“唯物主义基本原则永恒不变”的教条式理解为什么不相容？", "hint": "认识论：以科学实证为基础；方法论：开放发展；教条=僵化公式", "answer": "分点背诵见下", "points": ["认识论：唯物主义以具体科学提供的实证材料为基础。科学划时代的发现改变了人们对物质、运动、时空和因果的理解，从而推动唯物主义改变其理论形式。", "方法论：把唯物主义理解为开放的、随实践发展的方法论，而不是一套固定不变的结论汇编。", "与教条式理解不相容：教条式理解把唯物主义从历史的发展着的认识过程变成僵化的公式，既违背唯物辩证法关于一切事物都在发展中把握自身的原则，也抽掉了唯物主义赖以更新自身的科学基础。"]}, {"id": "e02", "no": "大题 2", "type": "大题", "chapter": "第四章 资本主义的本质及规律", "section": "商品经济与价值规律", "stars": 4, "title": "价值作为社会关系的性质", "stem": "马克思在分析商品价值时指出：价值把每一个生产者同其他一切生产者联系起来，但这些生产者本身并不意识到这一点。这一论断如何揭示了价值作为社会关系的性质？它在方法论上对理解物与社会关系有什么意义？", "hint": "物物交换表象下是人与人的劳动关系；看物背后的人", "answer": "分点背诵见下", "points": ["商品价值表面上表现为物与物交换的比例关系，实质上是私人生产者之间通过交换建立起的社会劳动关系。", "生产者在交换中把产品当作价值来对待，却不自觉地把这理解为物与物的关系；价值因此表现为一种颠倒的社会形式——人与人的关系表现为物与物的关系。", "方法论意义：分析社会现象不能停留在物与物的表层关系上，而要从物背后人与人的生产关系、从社会关系的总体来理解物的社会属性。这是唯物史观分析商品、货币、资本等范畴的基本方法。"]}, {"id": "e03", "no": "大题 3", "type": "大题", "chapter": "第三章 人类社会及其发展规律", "section": "社会基本矛盾运动规律", "stars": 4, "title": "人体解剖是猴体解剖的钥匙", "stem": "马克思说：人体解剖对于猴体解剖是一把钥匙。这句话在认识社会历史时意味着什么？它与用低级阶段解释高级阶段的机械进化论之间有什么区别？", "hint": "发达形态展开要素；不还原、不线性等加；质的差别", "answer": "分点背诵见下", "points": ["对发达形态的把握，有助于理解不发达形态中已经存在但尚未展开的要素和趋势，因为发达形态把这些要素以展开的、典型的形式呈现出来。", "这不是说可以用高级阶段的标准直接还原低级阶段。", "与机械进化论的区别：机械进化论把发展理解为同一要素的线性等加，抹去了不同社会形态之间的质的差别；马克思的命题揭示历史过程的辩证结构——既看到历史连续性，又看到各社会形态的特殊性和质的飞跃。"]}, {"id": "e04", "no": "大题 4", "type": "大题", "chapter": "第七章 共产主义崇高理想及其最终实现", "section": "共产主义理想的实现", "stars": 5, "title": "共产主义是消灭现存状况的现实运动", "stem": "马克思说：共产主义不是应当确立的状况，而是消灭现存状况的现实运动。这一论断所针对的历史观错误是什么？它所确立的共产主义观的方法论特征是什么？", "hint": "针对蓝图/道德理想；价值悬设→历史分析；空想变科学", "answer": "分点背诵见下", "points": ["针对的错误：把共产主义理解为脱离现实运动的未来社会蓝图或道德理想。", "方法论特征：共产主义首先被理解为以无产阶级实践为基础、改变现存社会关系的现实运动，而不是一个可以先验地设计出来再加以实现的目标状态。", "它把共产主义从价值悬设转化为对资本主义内在矛盾和实践运动的历史分析，从而把社会主义从空想变为科学。", "它并不否认共产主义作为价值目标的意义，而是把这一目标理解为现实运动的内在指向，而非外在附加的规范。"]}, {"id": "e05", "no": "大题 5", "type": "大题", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法基本规律", "situational": true, "stars": 5, "title": "情境分析：阶梯式递进与现代化", "stem": "总书记说，实现社会主义现代化是一个阶梯式递进、不断发展进步的历史过程，需要不懈努力、继续奋斗。十五五规划建议把十五五时期定位为基本实现社会主义现代化夯实基础、全面发力的关键时期，要求巩固拓展优势、破除瓶颈制约、补强短板弱项。马克思说，已经形成新社会的因素在旧社会内部已经形成，但旧社会的解体和新社会的产生并不是同一过程的自然延伸。恩格斯说，历史进程中的飞跃并不是任意取消渐进，而是渐进积累到一定阶段后的质的变化。有人说：阶梯式递进既然强调阶梯，就意味着现代化可以按照预先划定的台阶拾级而上，每一级台阶的高度和所需时间都可以事先精确设定。请问：阶梯式递进判断所包含的唯物辩证法根据是什么？为什么不能理解为预先设定的台阶高度和时间表的机械过程？", "hint": "质量互变；度是客观的；破瓶颈补短板=清除量变障碍；前进性与曲折性", "answer": "分点背诵见下", "points": ["辩证法根据是质量互变规律：社会主义现代化是由量变积累到阶段性质变、再进入新量变的过程，不同五年规划构成相互衔接的阶梯，每一阶段为下一阶段准备条件。", "不是机械台阶：量变质变关系中的度是客观的，不以人的事先设定为转移。瓶颈能否突破、短板能否补强、优势能否转化为胜势，取决于生产力、生产关系、国内外条件等多种因素的实际运动，而不是一张时间表。", "新社会因素在旧社会内部形成、飞跃不能被渐进自动代替，说明阶梯不是平滑等距上升，而是包含结构性转换的质的关键点；哪些环节构成质变节点、何时具备质变条件，只能从实践中把握。", "正确理解：承认发展的阶段性与连续性统一，以阶梯性目标引导量变积累，条件成熟时果断实现质的突破。把阶梯误认为可事先精确设定的机械台阶，是用主观计划性取代客观辩证性。", "从量变质变看：破除瓶颈、补强短板是在量变未达质变临界点时主动清除阻碍量变积累的结构性障碍，并扩大量变积累的覆盖面，使质变建立在更完整的结构基础上。", "从前进性与曲折性看：瓶颈和短板是曲折性在具体阶段的体现；破解瓶颈不是取消曲折，而是把曲折从被动承受转化为主动克服。破瓶颈补短板不是阶梯之外的附加任务，而是阶梯真实形成的内部环节。"]}, {"id": "e06", "no": "大题 6", "type": "大题", "chapter": "第四章 资本主义的本质及规律", "section": "商品经济与价值规律", "situational": true, "stars": 5, "title": "情境分析：人工智能与人的本质力量对象化", "stem": "2025 年中国人工智能企业深度求索发布大模型 DeepSeek，凭借极低的训练成本及在推理、代码生成等任务中比肩国际领先水平的表现引发全球关注，同年 9 月登上《自然》杂志封面。有观点认为，人工智能已经能够自主生成和验证推理步骤、实现自我反思和校正，这意味着价值创造可以在没有劳动介入的条件下完成。马克思在分析机器体系时指出，机器是人的劳动的产物，是对象化的知识力量。有学者指出，人工智能是人的本质力量对象化的产物，无法从根本上取代人类，更不能消解抽象劳动、改变人类劳动创造价值的事实。另有学者批评：乐观派与悲观派的共同根源是脱离历史唯物主义与实践观，把人工智能视为外在于社会关系的独立力量，而不是特定生产关系中的劳动资料。请分析：为什么不能从人工智能能够自主生成和验证推理步骤推出价值创造不再需要活劳动？说明“人工智能是人的本质力量的对象化”在历史唯物主义中的含义，并指出它与技术决定论的分歧。", "hint": "具体劳动替代≠抽象劳动替代；劳动资料≠劳动主体；技术是社会关系的产物", "answer": "分点背诵见下", "points": ["自主生成和验证推理步骤描述的是 AI 在具体劳动层面的操作能力，而不是它在价值层面成为独立的价值源泉。价值是抽象人类劳动的凝结，AI 作为劳动资料只能转移自身价值，不能创造新价值。", "AI 的自主运行依赖人类劳动设计的算法架构、训练数据、算力基础设施及持续维护干预。所谓“无人在场”只是活劳动从直接操作环节退到总体工人的研发、维护和再生产环节，而不是活劳动被消除。", "从历史唯物主义看，AI 总是作为特定生产关系中的劳动资料发挥作用：在资本主义条件下被资本用作提高剩余价值生产的工具，其社会形式规定它的功能，而不是技术自主性规定它的社会性。", "从技术能力描述到价值理论结论存在非法跳跃：把具体劳动层面的替代误认为抽象劳动层面的替代，把劳动资料的作用误认为劳动主体的作用。", "对象化指人通过实践把目的、知识和力量凝结在对象之中，对象成为人的本质力量的现实确认。AI 是人类智力劳动的对象化产物、对象化的知识力量在当代的新形式；它不是外在于社会历史的自然物，而是特定历史阶段社会劳动的产物，性质和用途由所在生产关系赋予。", "与技术决定论的分歧：技术决定论把 AI 理解为具有自主逻辑、独立于社会关系并单向决定社会变迁的力量；历史唯物主义把 AI 放回生产力与生产关系的矛盾运动中理解，承认技术本身是社会关系的产物和承担者。"]}, {"id": "e07", "no": "大题 7", "type": "大题", "chapter": "第六章 社会主义的发展及其规律", "section": "马克思主义政党的地位作用", "situational": true, "stars": 5, "title": "情境分析：自我革命与跳出历史周期率", "stem": "党的二十届五中全会审议通过《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》。中国共产党在革命、建设、改革中找到了让人民来监督政府和自我革命两个跳出治乱兴衰历史周期率的答案；新时代全面从严治党开辟了百年大党自我革命的新境界。全会同时强调，党面临的四大考验、四种危险是长期的、复杂的、严峻的。请运用唯物辩证法关于辩证否定观和事物发展的前进性与曲折性相统一的原理，论述自我革命为什么既是跳出历史周期率的必然选择，又是一个长期的、不能一劳永逸的过程。", "hint": "辩证否定=扬弃、自我否定；前进性根据+曲折性表现；持之以恒", "answer": "分点背诵见下", "points": ["辩证否定观：否定是事物的自我否定，是发展的环节和联系的环节，其实质是扬弃——既克服旧事物中消极过时的东西，又保留积极合理的因素。自我革命正是辩证否定观在政党建设中的自觉运用：不是外力对党的否定，而是党依靠自身力量和人民支持，克服不符合长期执政要求的东西，同时保留发扬优良传统、根本宗旨和制度优势，实现自我更新、自我强大。", "必然选择：事物发展总趋势前进上升、道路曲折。不进行自我革命，党就无法克服长期执政条件下积累的风险（脱离群众、消极腐败、机构臃肿、活力衰减），任其发展会侵蚀执政根基；自我革命是主动清除风险、保持先进性和纯洁性的内在机制，是前进性对曲折性的自觉克服。", "不能一劳永逸：四大考验、四种危险是长期的、复杂的、严峻的，旧风险克服后新风险还会随世情、国情、党情变化而产生；辩证否定是无限发展的过程，自我革命必然持续进行。", "前进性与曲折性统一要求既坚定信心又保持忧患意识：新时代全面从严治党的历史性成就是前进性的根据；触及深层利益格局、遇到阻力和反复是曲折性的表现。不能因曲折放弃自我革命，也不能因成就放松自我革命，要在持续否定之否定中实现自我净化、自我完善、自我革新、自我提高。", "“持之以恒”不是修辞强调，而是对唯物辩证法发展规律的科学把握；离开持之以恒，自我革命就会退化为一时之举，无法承担跳出历史周期率的历史使命。"]}, {"id": "e08", "no": "大题 8", "type": "大题", "chapter": "导论 马克思主义是关于无产阶级和人类解放的科学", "section": "学习方法", "stars": 4, "title": "在批判旧世界中发现新世界", "stem": "“新思潮的优点就恰恰在于我们不想教条式地预料未来，只是希望在批判旧世界中发现新世界。”请论述这段话所体现的马克思的批判精神及其方法论要求，并说明它为什么与教条主义对待马克思主义不相容。", "hint": "从矛盾运动出发；不裁剪现实；理论生命力在回应实践", "answer": "分点背诵见下", "points": ["批判精神不是对现存事物的简单否定，而是从现实的社会矛盾运动出发，在分析旧世界内在矛盾的过程中揭示其否定方面和发展趋势，从而发现新世界得以产生的现实条件。", "方法论要求：不从抽象原则和既定公式出发裁剪现实，而是面向具体历史条件，在批判旧世界中发现新世界的现实要素；理论的生命力在于回应实践提出的问题，而不是提供关于未来的现成答案。", "与教条主义不相容：教条主义把马克思主义变成固定公式和结论汇编，脱离具体历史条件，背离马克思主义面向实践、面向具体历史条件的批判品格，也取消了理论随实践发展而发展的内在要求。"]}, {"id": "e09", "no": "大题 9", "type": "大题", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法范畴与方法", "stars": 4, "title": "必然性与偶然性的辩证关系", "stem": "“偶然性只是相互依存性的一极，它的另一极叫做必然性。”请谈谈必然性与偶然性的辩证关系及其方法论意义，并说明这一原理对理解历史规律的作用。", "hint": "必然寓于偶然、通过偶然开辟道路；历史规律通过人的活动实现", "answer": "分点背诵见下", "points": ["必然性是事物联系和发展中合乎规律的确定不移的趋势；偶然性是并非确定发生的、可以这样也可以那样出现的趋势。", "二者辩证统一：必然性存在于偶然性之中，通过大量偶然性为自己开辟道路；偶然性是必然性的表现形式和补充，受必然性支配；二者在一定条件下可以相互转化。", "方法论意义：不能把必然性理解为脱离偶然性的抽象决定，也不能把偶然性夸大为不受规律制约的纯粹随机；科学的任务是从大量偶然现象中揭示背后的必然联系。", "对理解历史规律：历史规律不是外在于人的活动的神秘力量，而是通过无数个人意志的相互冲突和大量偶然事件为自己开辟道路；承认历史规律的客观性，同时不否认个人活动在历史中的作用。"]}, {"id": "e10", "no": "大题 10", "type": "大题", "chapter": "第二章 实践与认识及其发展规律", "section": "认识世界与改造世界", "stars": 5, "title": "批判的武器不能代替武器的批判", "stem": "“批判的武器当然不能代替武器的批判，物质力量只能用物质力量来摧毁；但是理论一经掌握群众，也会变成物质力量。”请谈一谈这一论述所包含的理论与实践关系的原理，并说明它为什么与理论万能论和实践至上论两种倾向都不相容。", "hint": "理论不能代替实践；理论掌握群众变物质力量；反对两极", "answer": "分点背诵见下", "points": ["原理：实践是理论的基础和检验标准，理论不能代替实践直接改变现实——批判的武器不能代替武器的批判；同时理论对实践具有能动的反作用，正确的理论一旦为群众所掌握，就能转化为改造世界的物质力量。", "与理论万能论不相容：理论万能论把理论作用绝对化，以为仅凭理论批判或观念变革就能取代现实的社会变革，背离实践是认识基础和检验标准的根本原则。", "与实践至上论不相容：实践至上论否认理论对实践的指导作用，把实践理解为排斥理论反思的盲目活动，同样背离理论与实践辩证统一的要求。", "正确态度：理论与实践不能相互取代、不能相互割裂，在实践基础上实现二者具体的、历史的统一。"]}, {"id": "e11", "no": "大题 11", "type": "大题", "chapter": "第三章 人类社会及其发展规律", "section": "人民群众在历史发展中的作用", "stars": 4, "title": "历史合力论", "stem": "“历史是这样创造的：最终的结果总是从许多单个的意志的相互冲突中产生出来的，这样就有无数互相交错的力量，有无数个力的平行四边形，由此就产生出一个合力。”请简述历史合力论的基本内涵及其对理解历史规律与人的能动性的关系的意义。", "hint": "合力不以个人意志为转移；规律通过人的活动开辟道路", "answer": "分点背诵见下", "points": ["基本内涵：历史结果不是由某个个人的意志单独决定的，而是由无数个人追求各自目的的活动在相互冲突、相互交错中形成的合力所产生的；这个合力表现为一个不以任何个人意志为转移的结果。", "一方面承认历史规律的客观性：历史结果不取决于任何个人的主观愿望，而是各种力量交互作用的总体结果。", "另一方面不否认人的能动作用：每个人都在追求自己的目的，无数个人的活动构成历史规律得以实现的现实条件，历史规律正是通过人的活动为自己开辟道路。", "历史规律与人的能动性不是相互排斥的：既不能把历史归结为英雄人物的意志，也不能把个人看作历史规律的被动工具；要在承认历史规律客观性的前提下，肯定人民群众和个人在历史发展中的能动作用。"]}, {"id": "e12", "no": "大题 12", "type": "大题", "chapter": "第二章 实践与认识及其发展规律", "section": "认识的本质与过程", "situational": true, "stars": 5, "title": "情境分析：人造太阳、万米深井与新型举国体制", "stem": "2025 年，中国科学院合肥物质科学研究院的全超导托卡马克核聚变实验装置（“人造太阳”）成功实现 1 亿摄氏度等离子体运行，创造新的世界纪录，填补相关领域技术空白；团队依托新型举国体制突破超导磁体设计与制造的“卡脖子”技术，实现从跟跑到领跑的转变。党的二十届四中全会通过的十五五规划提出完善新型举国体制，采取超常规措施，全链条推动集成电路、工业母机、高端仪器、基础软件、先进材料、生物制造等重点领域关键核心技术攻关取得决定性突破。同年，中国石油深地钻井深度突破 10000 米，同样依靠企业、高校和科研机构上万人的联合攻关。请运用实践与认识的辩证关系原理，分析为什么关键核心技术攻关必须从实践中来、到实践中去，而不能停留在实验室和论文中；并结合人造太阳和万米深井的事实，运用矛盾普遍性与特殊性的原理，说明新型举国体制为什么能够在不同领域的关键技术攻关中发挥作用。", "hint": "实践是来源、动力、检验标准、目的；普遍寓于特殊、特殊包含普遍", "answer": "分点背诵见下", "points": ["实践是认识的来源：关键核心技术突破不是从理论推导中自发产生的，而是在面对国外技术封锁、国内技术空白的现实实践中逼出来的；超导磁体、等离子体控制等认识只能从攻关实践中获得。", "实践是认识发展的动力：实验装置每一次运行、深地钻探每一步推进，都产生新数据、暴露新矛盾，推动认识向更深层次发展；人造太阳从基础科学向工程实践的跨越正是典型。", "实践是检验认识真理性的唯一标准：核聚变装置能否稳定运行、万米钻探装备是否可靠，最终只能由实验运行和工程实践检验，而不是由论文发表或实验室模拟裁决。", "实践是认识的目的：攻关的根本目的不在于发表成果，而在于形成可应用、可推广的技术能力，服务能源安全和深地资源开发等国家战略需求；脱离实践的实验室成果无法完成这一使命。", "矛盾普遍性与特殊性：关键核心技术攻关是普遍性问题，在不同领域有特殊表现——核聚变的特殊矛盾是超导磁体与等离子体稳定控制，深地钻探的特殊矛盾是超高温环境下装备可靠性与成像精度。", "新型举国体制把集中力量办大事的普遍性制度优势与不同攻关对象的特殊性结合起来：核聚变组织跨学科团队，深地领域组织企业、高校、科研机构万人联合，针对各自关键症结配置资源，而不是用一套固定模式机械套用。", "普遍性寓于特殊性之中，新型举国体制的效能只能通过一个个具体领域的特殊攻关体现；特殊性中包含普遍性，核聚变与深地钻探的成功经验又为其他领域提供可借鉴的制度形式。坚持普遍性与特殊性的辩证统一，是新型举国体制能在多领域持续发挥作用的方法论前提。"]}, {"id": "e13", "no": "大题 13", "type": "大题", "chapter": "第三章 人类社会及其发展规律", "section": "社会存在与社会意识", "situational": true, "stars": 5, "title": "情境分析：姚里村乡村振兴与价值评价尺度", "stem": "浙江湖州南浔姚里村曾是青壮年大量外流的养猪大村。90 后研究生黄某带领青年乡创团队进驻村里，白天挨家挨户了解情况，晚上根据调研制定方案。团队发现姚里村距长三角核心城市仅 1 小时车程，城市亲子家庭对自然体验有强烈需求，据此提出“儿童友好艺术姚里”的品牌定位，将废弃猪棚改造为咖啡馆、老宅变为艺术工作室，引入 20 多个特色业态，使村庄蜕变为乡村造梦空间。黄某还推动建成就业综合服务站、电商与直播平台，吸纳就业 1 万多人；发起“向日葵计划”帮助村民掌握运营技能，推动小面馆改造，邀请村民共同创作诗集，发展成果惠及每一位村民。请运用唯物史观关于社会意识相对独立性的原理，分析姚里村品牌定位、业态改造、村民共富的实践为什么不是单纯的经济过程，而是包含观念变革的社会发展过程；并结合姚里村实践，说明价值评价的最高尺度是什么，以及这一尺度在乡村振兴中如何避免“见物不见人”的倾向。", "hint": "社会存在决定社会意识；相对独立性与能动反作用；最高尺度=人民根本利益与人的自由全面发展", "answer": "分点背诵见下", "points": ["社会存在决定社会意识：“儿童友好艺术姚里”的定位不是凭空产生的观念，而是青年团队在实地调研中把握了姚里村的区位条件、城市亲子家庭需求和村庄闲置资源等社会存在之后形成的认识。", "社会意识具有相对独立性，表现为与社会存在发展的不完全同步性和历史继承性：养猪大村的旧发展观念在青壮年外流后已滞后于变化了的现实；新的品牌定位作为先进的社会意识先于村庄经济面貌改变而出现，为改造实践提供观念先导。", "社会意识对社会存在具有能动的反作用：先进的社会意识能指导实践、促进社会发展。艺术姚里的观念转化为规划后，推动猪棚变咖啡馆、老宅变工作室、20 多个业态落地；共富工坊、向日葵计划等观念又引导发展成果向村民扩散。乡村振兴不仅是物质条件改变，也是发展观念、经营理念和村民技能观念的同步变革。", "价值评价的最高尺度：衡量社会发展的最高价值尺度，是是否有利于人民群众的根本利益和人的自由全面发展。", "避免“见物不见人”：该倾向表现为只追求业态数量、投资规模或旅游收入，忽视村民是否真正参与、受益并获得发展能力。姚里村把人放回评价中心——共富工坊吸纳就业、改造小面馆使村民直接增收、向日葵计划让村民掌握运营技能、共同创作诗集把文化参与和精神充实纳入发展成果。", "方法论意义：评价乡村振兴成效不能以资本引入量或项目数量为唯一尺度，而要以村民的参与度、受益面和能力提升为核心指标；发展成果是否惠及每一位村民、是否增强村民自身发展能力，是衡量“产业兴”是否真正转化为“百姓富”的根本标准。"]}, {"id": "e14", "no": "大题 14", "type": "大题", "chapter": "第一章 世界的物质性及发展规律", "section": "唯物辩证法范畴与方法", "situational": true, "stars": 5, "title": "情境分析：系统观念的唯物辩证法根基", "stem": "党的二十届五中全会公报在总结新时代实践时指出，中央政治局完整、准确、全面贯彻新发展理念，统筹推进“五位一体”总体布局，协调推进“四个全面”战略布局。十五五规划建议将坚持系统观念确立为必须遵循的原则之一，强调把系统思维贯穿十五五规划实施全过程，注重整体性、结构性、开放性。有观点认为系统观念只是对工作方法的经验性概括，与马克思主义基本原理没有内在理论联系；也有观点认为系统观念不过是唯物辩证法普遍联系原理的简单套用，无需考察它与矛盾学说、发展学说之间的理论关系。请运用唯物辩证法的基本原理，论述坚持系统观念为什么不是一种外在于马克思主义的经验方法，而是唯物辩证法关于普遍联系、永恒发展和对立统一规律在当代实践中的具体化。", "hint": "联系=存在论前提；发展=过程性维度；矛盾=动力机制；反对简单套用", "answer": "分点背诵见下", "points": ["系统观念的理论根基是普遍联系原理：世界是普遍联系的有机整体，事物内部各要素之间、事物之间相互依赖、相互制约、相互影响，联系具有客观性、普遍性、多样性。系统观念的整体性要求在主要素、主层次、主环节的相互联系中把握对象，而不是拆解为孤立碎片；统筹“五位一体”“四个全面”的方法论前提，是承认这些领域之间存在客观的、不以人的意志为转移的联系。", "系统观念以永恒发展原理为依据：联系不是静止的，而是在运动、变化和发展中展开。结构性要求关注要素组合方式变化如何引起系统整体功能的质变，开放性要求关注系统与外部环境的物质、能量、信息交换如何推动系统演化；发展的深层逻辑不是某一要素单边突进，而是系统结构的整体升级与系统—环境的动态适应。", "系统观念与矛盾学说内在贯通：普遍联系中最本质的联系是对立统一，永恒发展最根本的动力是事物内部矛盾双方又统一又斗争。系统要素相互依存，又在资源配置、功能定位、时序安排上存在张力，整体功能不是要素功能的简单相加。统筹兼顾不是取消矛盾，而是在承认矛盾客观存在的前提下把握矛盾双方相互依存的条件和相互转化的关节点——这是对立统一规律在系统层面的运用。", "三者的内在逻辑：普遍联系提供存在论前提（对象以系统方式联系着），发展原理提供过程性维度（系统在运动中通过结构变化而演化），矛盾学说提供动力机制（演化源于内部矛盾运动）。离开矛盾学说，系统观念退化为静态结构描述；离开联系和发展原理，矛盾学说失去展开的客观载体。三者在唯物辩证法中是同一世界观的不同方面，不是可任意拆卸拼装的理论板块。", "“简单套用论”的方法论失误：把普遍原理与系统观念理解为一般公式与具体实例的外在对应，而不是同一原理在不同抽象层面上的展开。唯物辩证法的范畴和规律本身从自然、社会和思维的运动中概括出来，必须在具体对象的特殊联系和特殊矛盾中才能获得现实内容。", "坚持系统观念的理论内容，恰恰在于把普遍联系原则转化为对整体与局部、结构与功能、内部与外部、稳定与变革之间矛盾关系的分析；把它说成简单套用，与把唯物辩证法说成公式是同一错误——都取消了理论在具体实践中被运用、被检验、被丰富的过程，也就取消了马克思主义方法论的生命力。"]}], "framework": [{"name": "导论 马克思主义是关于无产阶级和人类解放的科学", "shortName": "导论", "sections": ["创立与发展", "科学内涵", "基本特征", "当代价值", "学习方法"]}, {"name": "第一章 世界的物质性及发展规律", "shortName": "第一章", "sections": ["物质及其存在方式", "物质与意识的辩证关系", "唯物辩证法基本规律", "唯物辩证法范畴与方法"]}, {"name": "第二章 实践与认识及其发展规律", "shortName": "第二章", "sections": ["实践的本质与结构", "认识的本质与过程", "真理与价值", "认识世界与改造世界"]}, {"name": "第三章 人类社会及其发展规律", "shortName": "第三章", "sections": ["社会存在与社会意识", "社会基本矛盾运动规律", "社会历史发展的动力", "人民群众在历史发展中的作用"]}, {"name": "第四章 资本主义的本质及规律", "shortName": "第四章", "sections": ["商品经济与价值规律", "资本主义经济制度的本质", "资本主义基本矛盾与经济危机"]}, {"name": "第五章 资本主义发展的历史进程", "shortName": "第五章", "sections": ["垄断资本主义的形成与发展", "当代资本主义的新变化", "资本主义的历史地位与趋势"]}, {"name": "第六章 社会主义的发展及其规律", "shortName": "第六章", "sections": ["社会主义从空想到科学", "社会主义从理论到实践", "社会主义在实践中发展完善", "马克思主义政党的地位作用"]}, {"name": "第七章 共产主义崇高理想及其最终实现", "shortName": "第七章", "sections": ["共产主义社会的基本特征", "共产主义理想的实现", "为实现共产主义而奋斗"]}]};
+const CARDS = DATA.cards;
+const FRAMEWORK = DATA.framework;
+const LETTERS = ["A","B","C","D","E"];
+const PROGRESS_KEY = "mayuan-review-progress-v1";
+
+// progress: { [cardId]: { status: "mastered"|"weak"|null, tags: string[] } }
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}") || {}; } catch (e) { progress = {}; }
+function saveProgress() {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) {}
+}
+const statusOf = (id) => (progress[id] && progress[id].status) || null;
+const tagsOf = (id) => (progress[id] && progress[id].tags) || [];
+
+const state = {
+  deck: "all", chapter: null, section: null,
+  expanded: new Set(FRAMEWORK.map((c) => c.name)),
+  statusFilter: "all", typeFilter: "all", starFilter: 0, query: "",
+  currentId: null, hintFor: null, answerFor: null,
+  listOpen: false, dirOpen: false, confirmReset: false,
+};
+
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (ch) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+function setNotice(msg) {
+  const el = $("notice");
+  el.textContent = msg || "";
+  el.style.display = msg ? "block" : "none";
+}
+
+function deckCards() {
+  return CARDS.filter((c) =>
+    state.deck === "all" ? true : state.deck === "choice" ? c.type !== "大题" : c.type === "大题");
+}
+function baseCards() {
+  const q = state.query.trim().toLowerCase();
+  return deckCards().filter((c) => {
+    if (state.chapter && c.chapter !== state.chapter) return false;
+    if (state.section && c.section !== state.section) return false;
+    if (state.typeFilter !== "all" && c.type !== state.typeFilter) return false;
+    if (state.starFilter && c.stars !== state.starFilter) return false;
+    if (q) {
+      const hay = [c.no, c.title, c.stem, c.chapter, c.section,
+        c.situational ? "情境分析" : "", c.hint].concat(c.options || [], tagsOf(c.id))
+        .join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function filteredCards() {
+  return baseCards().filter((c) => {
+    const s = statusOf(c.id);
+    if (state.statusFilter === "weak") return s === "weak";
+    if (state.statusFilter === "mastered") return s === "mastered";
+    if (state.statusFilter === "unmarked") return s === null;
+    return true;
+  });
+}
+function currentCard(list) {
+  return list.find((c) => c.id === state.currentId) || list[0];
+}
+function goto(card) {
+  if (!card) return;
+  state.currentId = card.id;
+  setNotice("");
+  render();
+}
+function randomFrom(pool, list) {
+  if (!pool.length) return;
+  const cur = currentCard(list);
+  const others = pool.filter((c) => !cur || c.id !== cur.id);
+  const pickFrom = others.length ? others : pool;
+  goto(pickFrom[Math.floor(Math.random() * pickFrom.length)]);
+}
+function clearFilters() {
+  state.chapter = null; state.section = null; state.statusFilter = "all";
+  state.typeFilter = "all"; state.starFilter = 0; state.query = "";
+  $("type-filter").value = "all"; $("star-filter").value = "0"; $("search").value = "";
+  setNotice("");
+  render();
+}
+
+function renderTabs() {
+  const decks = [
+    ["all", "全部题库", CARDS.length],
+    ["choice", "选择题", CARDS.filter((c) => c.type !== "大题").length],
+    ["essay", "大题", CARDS.filter((c) => c.type === "大题").length],
+  ];
+  $("deck-tabs").innerHTML =
+    decks.map(([key, label, n]) =>
+      `<button type="button" role="tab" aria-selected="${state.deck === key}" data-deck="${key}"
+        class="pill${state.deck === key ? " active" : ""}">${label} ${n} 题</button>`).join("") +
+    `<button type="button" id="dir-toggle" class="pill" style="margin-left:auto"
+        aria-expanded="${state.dirOpen}">框架目录 ${state.dirOpen ? "▴" : "▾"}</button>`;
+  $("deck-tabs").querySelectorAll("[data-deck]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.deck = btn.dataset.deck;
+      state.chapter = null; state.section = null;
+      render();
+    });
+  });
+  $("dir-toggle").addEventListener("click", () => {
+    state.dirOpen = !state.dirOpen;
+    render();
+  });
+  $("directory-wrap").classList.toggle("open", state.dirOpen);
+}
+
+function renderDirectory() {
+  const inDeck = deckCards();
+  const deckMastered = inDeck.filter((c) => statusOf(c.id) === "mastered").length;
+  let html = `<div class="dir-head"><b>框架目录</b><span>已掌握 / 全部</span></div>`;
+  html += `<div class="dir-row${state.chapter === null ? " active" : ""}">
+    <button type="button" class="dir-main${state.chapter === null ? " active" : ""}" data-scope-chapter="">
+      <span class="name">全部框架</span><span class="count">${deckMastered} / ${inDeck.length}</span>
+    </button></div>`;
+  for (const ch of FRAMEWORK) {
+    const cards = inDeck.filter((c) => c.chapter === ch.name);
+    const done = cards.filter((c) => statusOf(c.id) === "mastered").length;
+    const expanded = state.expanded.has(ch.name);
+    const chapterActive = state.chapter === ch.name && state.section === null;
+    html += `<div class="dir-row${chapterActive ? " active" : ""}">
+      <button type="button" class="dir-main${chapterActive ? " active" : ""}"
+        data-scope-chapter="${esc(ch.name)}" ${cards.length === 0 ? "disabled" : ""}
+        aria-current="${chapterActive}">
+        <span class="name">${esc(ch.name)}</span><span class="count">${done} / ${cards.length}</span>
+      </button>
+      <button type="button" class="dir-toggle" data-expand="${esc(ch.name)}"
+        aria-expanded="${expanded}" aria-label="${expanded ? "收起" : "展开"}${esc(ch.shortName)}板块">${expanded ? "▾" : "▸"}</button>
+    </div>`;
+    if (expanded) {
+      html += `<div class="dir-sections">`;
+      for (const sec of ch.sections) {
+        const secCards = cards.filter((c) => c.section === sec);
+        const secDone = secCards.filter((c) => statusOf(c.id) === "mastered").length;
+        const active = state.chapter === ch.name && state.section === sec;
+        html += `<button type="button" class="dir-sec${active ? " active" : ""}"
+          data-scope-chapter="${esc(ch.name)}" data-scope-section="${esc(sec)}"
+          ${secCards.length === 0 ? "disabled" : ""} aria-current="${active}">
+          <span class="name">${esc(sec)}</span><span class="count">${secDone} / ${secCards.length}</span>
+        </button>`;
+      }
+      html += `</div>`;
+    }
+  }
+  html += `<div class="dir-foot">`;
+  if (state.confirmReset) {
+    html += `<span>清空全部标记和标签？</span>
+      <button type="button" class="btn-danger" id="reset-confirm">确认清空</button>
+      <button type="button" class="btn-outline" id="reset-cancel">取消</button>`;
+  } else {
+    html += `<button type="button" class="link" id="reset-start">清空全部进度</button>`;
+  }
+  html += `</div>`;
+  $("directory").innerHTML = html;
+
+  $("directory").querySelectorAll("[data-scope-chapter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.chapter = btn.dataset.scopeChapter || null;
+      state.section = btn.dataset.scopeSection || null;
+      state.dirOpen = false;
+      setNotice("");
+      render();
+    });
+  });
+  $("directory").querySelectorAll("[data-expand]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const name = btn.dataset.expand;
+      if (state.expanded.has(name)) state.expanded.delete(name); else state.expanded.add(name);
+      render();
+    });
+  });
+  const resetStart = $("reset-start");
+  if (resetStart) resetStart.addEventListener("click", () => { state.confirmReset = true; render(); });
+  const resetCancel = $("reset-cancel");
+  if (resetCancel) resetCancel.addEventListener("click", () => { state.confirmReset = false; render(); });
+  const resetConfirm = $("reset-confirm");
+  if (resetConfirm) resetConfirm.addEventListener("click", () => {
+    progress = {};
+    saveProgress();
+    state.confirmReset = false;
+    setNotice("进度已清空，从头开始背。");
+    render();
+  });
+}
+
+function renderProgress() {
+  const scope = deckCards().filter((c) =>
+    (!state.chapter || c.chapter === state.chapter) &&
+    (!state.section || c.section === state.section));
+  const mastered = scope.filter((c) => statusOf(c.id) === "mastered").length;
+  const weak = scope.filter((c) => statusOf(c.id) === "weak").length;
+  const unmarked = scope.length - mastered - weak;
+  const pct = scope.length ? Math.round((mastered / scope.length) * 100) : 0;
+  const deckLabel = state.deck === "all" ? "全部题库" : state.deck === "choice" ? "选择题" : "大题";
+  const title = state.section || state.chapter || deckLabel;
+  const path = [state.chapter, state.section].filter(Boolean).join(" / ");
+  $("progress-panel").innerHTML = `
+    <div class="progress-top">
+      <div>
+        <p class="scope-title serif">${esc(title)}</p>
+        ${state.section && path ? `<p class="scope-path">${esc(path)}</p>` : ""}
+        <p class="scope-meta">${scope.length} 题 · 已掌握 ${pct}%</p>
+      </div>
+      <div class="stats">
+        <div><p class="num accent">${mastered}</p><p class="lab">已掌握</p></div>
+        <div><p class="num weak">${weak}</p><p class="lab">待背诵</p></div>
+        <div><p class="num">${unmarked}</p><p class="lab">未标记</p></div>
+      </div>
+    </div>
+    <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="已掌握进度">
+      <div style="width:${pct}%"></div>
+    </div>`;
+}
+
+function renderChips() {
+  const base = baseCards();
+  const counts = {
+    all: base.length,
+    weak: base.filter((c) => statusOf(c.id) === "weak").length,
+    unmarked: base.filter((c) => statusOf(c.id) === null).length,
+    mastered: base.filter((c) => statusOf(c.id) === "mastered").length,
+  };
+  const chips = [["all", "全部"], ["weak", "薄弱卡"], ["unmarked", "未标记"], ["mastered", "已掌握"]];
+  $("status-chips").innerHTML = chips.map(([key, label]) =>
+    `<button type="button" data-status="${key}" aria-pressed="${state.statusFilter === key}"
+      class="pill chip${state.statusFilter === key ? " active" : ""}">${label} ${counts[key]}</button>`).join("");
+  $("status-chips").querySelectorAll("[data-status]").forEach((btn) => {
+    btn.addEventListener("click", () => { state.statusFilter = btn.dataset.status; render(); });
+  });
+}
+
+function renderCard(list) {
+  const card = currentCard(list);
+  const wrap = $("card-wrap");
+  if (!card) {
+    wrap.innerHTML = `<div class="panel empty">
+      <p class="t serif">这一组没有题目</p>
+      <p class="s">换个筛选条件，或者清除筛选看全部。</p>
+      <button type="button" id="empty-clear">清除筛选</button>
+    </div>`;
+    $("empty-clear").addEventListener("click", clearFilters);
+    $("pager-wrap").innerHTML = "";
+    return;
+  }
+  const index = list.indexOf(card);
+  const status = statusOf(card.id);
+  const hintOpen = state.hintFor === card.id;
+  const answerOpen = state.answerFor === card.id;
+  const correct = card.type !== "大题" ? LETTERS.filter((l) => card.answer.includes(l)) : [];
+
+  let html = `<article class="panel" id="card" aria-label="当前卡片 ${esc(card.no)}">
+    <div class="badges">
+      <span class="badge type">${esc(card.type)}</span>
+      <span class="badge stars" aria-label="${card.stars} 星重要程度">${stars(card.stars)}</span>
+      ${status === "mastered" ? `<span class="badge good">已掌握 ✓</span>` : ""}
+      ${status === "weak" ? `<span class="badge weakb">薄弱卡</span>` : ""}
+      ${card.situational ? `<span class="badge situ">情境分析</span>` : ""}
+      <span class="pos">${index + 1} / ${list.length}</span>
+    </div>
+    <p class="card-path">${esc(card.chapter)} / ${esc(card.section)} / ${esc(card.no)}</p>
+    <h2 class="card-title serif">${esc(card.title)}</h2>
+    <p class="stem">${esc(card.stem)}</p>`;
+  if (card.options) {
+    html += `<ol class="options">` + card.options.map((opt, i) => {
+      const letter = LETTERS[i] || "";
+      const isCorrect = answerOpen && correct.includes(letter);
+      return `<li class="${isCorrect ? "correct" : ""}"><span class="letter">${letter}.</span>${esc(opt)}${isCorrect ? `<span class="tick">✓</span>` : ""}</li>`;
+    }).join("") + `</ol>`;
+  }
+  html += `<p class="think">先在心里想一遍，卡住时再看提示。</p>`;
+  if (hintOpen) html += `<div class="hint"><b>提示</b>${esc(card.hint)}</div>`;
+  if (answerOpen) {
+    if (card.type === "大题") {
+      html += `<div class="answer"><p class="lab">参考答案（分点背诵）</p><ol>` +
+        (card.points || []).map((p) => `<li>${esc(p)}</li>`).join("") + `</ol></div>`;
+    } else {
+      html += `<div class="answer">
+        <p style="margin:0"><span class="lab" style="margin-right:.5rem">正确答案</span><span class="big">${esc(card.answer)}</span></p>
+        ${card.explain ? `<p class="explain">${esc(card.explain)}</p>` : ""}
+      </div>`;
+    }
+  }
+  html += `<div class="card-actions">
+      <button type="button" class="act-hint" id="btn-hint" aria-expanded="${hintOpen}">${hintOpen ? "收起提示" : "查看提示"}</button>
+      <button type="button" class="act-answer" id="btn-answer" aria-expanded="${answerOpen}">${answerOpen ? "收起答案" : "查看答案"}</button>
+      <button type="button" class="act-weak" id="btn-weak">再背一遍</button>
+      <button type="button" class="act-mastered" id="btn-mastered">已掌握 ✓</button>
+    </div>`;
+  if (status !== null) {
+    html += `<button type="button" class="link" id="btn-unmark" style="margin-top:.5rem;font-size:.875rem">取消这张卡的标记</button>`;
+  }
+  html += `<div class="tags"><div class="row">
+      <span style="font-size:.875rem;color:var(--dim)">标签</span>` +
+    tagsOf(card.id).map((tag) =>
+      `<span class="tag"><button type="button" data-tag-search="${esc(tag)}" aria-label="按标签 ${esc(tag)} 搜索">${esc(tag)}</button>
+       <button type="button" class="del" data-tag-del="${esc(tag)}" aria-label="删除标签 ${esc(tag)}">×</button></span>`).join("") +
+    `<form id="tag-form" class="row" style="gap:.375rem">
+       <input id="tag-input" type="text" aria-label="新标签" placeholder="如：考前必背" maxlength="24">
+       <button type="submit" class="btn-outline" style="padding:.375rem .75rem;font-size:.875rem">添加标签</button>
+     </form>
+    </div></div>
+  </article>`;
+  wrap.innerHTML = html;
+
+  const mark = (nextStatus) => {
+    const nextCard = list.length > 1 ? list[(index + 1) % list.length] : null;
+    progress[card.id] = { status: nextStatus, tags: tagsOf(card.id) };
+    saveProgress();
+    if (nextCard && nextCard.id !== card.id) state.currentId = nextCard.id;
+    render();
+    setNotice(nextStatus === "mastered"
+      ? `「${card.title}」已掌握 ✓`
+      : `「${card.title}」已加入薄弱卡，之后反复背。`);
+  };
+  $("btn-hint").addEventListener("click", () => {
+    state.hintFor = hintOpen ? null : card.id; render();
+  });
+  $("btn-answer").addEventListener("click", () => {
+    state.answerFor = answerOpen ? null : card.id; render();
+  });
+  $("btn-weak").addEventListener("click", () => mark("weak"));
+  $("btn-mastered").addEventListener("click", () => mark("mastered"));
+  const unmark = $("btn-unmark");
+  if (unmark) unmark.addEventListener("click", () => {
+    progress[card.id] = { status: null, tags: tagsOf(card.id) };
+    saveProgress(); render();
+  });
+  wrap.querySelectorAll("[data-tag-search]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.query = btn.dataset.tagSearch;
+      $("search").value = state.query;
+      render();
+    });
+  });
+  wrap.querySelectorAll("[data-tag-del]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      progress[card.id] = {
+        status: statusOf(card.id),
+        tags: tagsOf(card.id).filter((t) => t !== btn.dataset.tagDel),
+      };
+      saveProgress(); render();
+    });
+  });
+  $("tag-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const tag = $("tag-input").value.trim();
+    if (!tag) { setNotice("先输入标签名，再点添加。"); return; }
+    if (!tagsOf(card.id).includes(tag)) {
+      progress[card.id] = { status: statusOf(card.id), tags: tagsOf(card.id).concat(tag) };
+      saveProgress();
+    }
+    render();
+  });
+
+  // pager
+  $("pager-wrap").innerHTML = `<div class="pager">
+    <button type="button" class="btn" id="btn-prev">← 上一题</button>
+    <button type="button" class="btn" id="btn-random">随机</button>
+    <form id="jump-form" class="row" style="gap:.375rem">
+      <input id="jump-input" type="text" inputmode="numeric" aria-label="跳转题号" placeholder="题号">
+      <button type="submit" class="btn" style="padding:.625rem .75rem">跳转</button>
+    </form>
+    <button type="button" class="btn next" id="btn-next">下一题 →</button>
+  </div>`;
+  const step = (delta) => {
+    if (!list.length) return;
+    goto(list[(index + delta + list.length) % list.length]);
+  };
+  $("btn-prev").addEventListener("click", () => step(-1));
+  $("btn-next").addEventListener("click", () => step(1));
+  $("btn-random").addEventListener("click", () => randomFrom(list, list));
+  $("jump-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = Number($("jump-input").value);
+    const target = Number.isInteger(n) ? list[n - 1] : undefined;
+    if (!target) { setNotice(`题号要在 1 到 ${list.length} 之间。`); return; }
+    goto(target);
+  });
+}
+
+function renderList(list) {
+  const card = currentCard(list);
+  const toggle = $("list-toggle");
+  toggle.setAttribute("aria-expanded", String(state.listOpen));
+  toggle.innerHTML = `<span>本组题目 · ${list.length} 条</span><span aria-hidden="true">${state.listOpen ? "▴" : "▾"}</span>`;
+  const items = $("list-items");
+  items.classList.toggle("open", state.listOpen);
+  if (!state.listOpen) { items.innerHTML = ""; return; }
+  items.innerHTML = list.length ? list.map((c, i) => {
+    const s = statusOf(c.id);
+    const dot = s === "mastered" ? "good" : s === "weak" ? "weak" : "";
+    return `<button type="button" class="list-item${card && card.id === c.id ? " active" : ""}"
+      data-goto="${esc(c.id)}" aria-current="${!!card && card.id === c.id}">
+      <span class="dot ${dot}" aria-hidden="true"></span>
+      <span class="no">${i + 1}. ${esc(c.no)}</span>
+      <span class="t">${esc(c.title)}</span>
+      <span class="meta">${esc(c.type)} ${stars(c.stars)}</span>
+    </button>`;
+  }).join("") : `<p style="padding:.75rem 1rem;font-size:.875rem;color:var(--dim);margin:0">本组暂无题目。</p>`;
+  items.querySelectorAll("[data-goto]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = CARDS.find((c) => c.id === btn.dataset.goto);
+      goto(target);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function render() {
+  const list = filteredCards();
+  renderTabs();
+  renderDirectory();
+  renderProgress();
+  renderChips();
+  renderCard(list);
+  renderList(list);
+}
+
+$("type-filter").addEventListener("change", (e) => { state.typeFilter = e.target.value; render(); });
+$("star-filter").addEventListener("change", (e) => { state.starFilter = Number(e.target.value); render(); });
+$("search").addEventListener("input", (e) => { state.query = e.target.value; render(); });
+$("clear-filters").addEventListener("click", clearFilters);
+$("quick-random").addEventListener("click", () => {
+  const list = filteredCards();
+  randomFrom(list.length ? list : deckCards(), list);
+});
+$("quick-star").addEventListener("click", () => {
+  state.starFilter = 5; state.statusFilter = "all";
+  $("star-filter").value = "5";
+  render();
+  setNotice("已筛出五星重点题。");
+});
+$("quick-weak").addEventListener("click", () => {
+  const deckWeak = deckCards().filter((c) => statusOf(c.id) === "weak").length;
+  if (deckWeak === 0) {
+    setNotice("还没有薄弱卡：背的时候点「再背一遍」就会攒进来。");
+    return;
+  }
+  state.statusFilter = "weak"; state.chapter = null; state.section = null;
+  render();
+  setNotice("专项背诵薄弱卡，背熟了点「已掌握✓」移出。");
+});
+$("quick-list").addEventListener("click", () => {
+  state.listOpen = true;
+  render();
+  $("list-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("list-toggle").addEventListener("click", () => { state.listOpen = !state.listOpen; render(); });
+
+render();
+</script>
+</body>
+</html>
